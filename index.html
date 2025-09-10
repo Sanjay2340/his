@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zyraa Order History</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sansation:wght@300&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Sansation', sans-serif;
+    }
+
+    body {
+      background: #faf7f3;
+      color: #222;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #111;
+    }
+
+    .collection {
+      font-size: 1rem;
+      color: #444;
+      cursor: pointer;
+    }
+.bar{
+   transition: 0.4 ease;
+}
+.menu-btn {
+  font-size: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-btn .bar {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: #222;
+  border-radius: 2px;
+  transition: transform 0.4s, opacity 0.4s;
+}
+
+/* Hamburger to X transition */
+.menu-btn.active .bar:nth-child(1) {
+  transform: translateY(11px) rotate(55deg);
+}
+
+.menu-btn.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.active .bar:nth-child(3) {
+  transform: translateY(-11px) rotate(-55deg);
+}
+
+    .order-history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 30px 0 20px;
+      font-size: 1.5em;
+      font-weight: lighter;
+    }
+
+    .sort {
+      font-size: 1rem;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .menu-icon {
+      font-size: 1.2em;
+      margin-left: 6px;
+    }
+
+    .order-card {
+      display: flex;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: px;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 20px;
+box-shadow: 0 8px 16px rgba(0,0,0,0.08), 8px 0 16px rgba(0,0,0,0.04);      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .order-card:hover {
+      transform: scale(1.01);
+    }
+
+    .order-image {
+      width: 140px;
+      background: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-right: 1px solid #eee;
+    }
+
+    .order-image img {
+      max-width: 100px;
+      max-height: 120px;
+    }
+
+    .order-info, .order-status {
+      padding: 15px;
+    }
+
+    .order-info {
+      flex: 1;
+    }
+
+    .order-info h3 {
+      font-size: 1em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    .order-info p {
+      font-size: 1.1em;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .order-status {
+      border-left: 1px solid #eee;
+      width: 260px;
+      font-size: 0.9em;
+      color: #444;
+    }
+
+    .order-status p {
+      margin-bottom: 8px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .order-card {
+        flex-direction: column;
+        max-width: 100%;
+      }
+
+      .order-image {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        padding: 10px;
+      }
+
+      .order-status {
+        border-left: none;
+        border-top: 1px solid #eee;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+   <div class="menu">
+        <button id="menu-btn" class="menu-btn" style="padding:0; background:none; border:none; cursor:pointer;">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    <div class="logo">zyraa</div>
+    <div class="collection">Add to Collection</div>
+  </header>
+
+  <section class="order-history-header">
+    <p>Order History</p>
+    <div class="sort">Sort by <span class="menu-icon">☰</span></div>
+  </section>
+
+  <section id="orders"></section>
+
+  <script>
+    const orders = [
+      {
+        id: "#1",
+        name: "WHITE FIT SHIRT",
+        price: "₹2500",
+        placed: "23/09/2025",
+        delivery: "26/09/2025 (estimated)",
+        image: "https://i.imgur.com/6P7rGAs.png"
+      },
+      {
+        id: "#2",
+        name: "RELAXED LINEN SHIRT",
+        price: "₹3800",
+        placed: "28/09/2025",
+        delivery: "01/10/2025",
+        image: "https://i.imgur.com/BEOfJqL.png"
+      },
+      {
+        id: "#3",
+        name: "REGULAR FIT SHIRT",
+        price: "₹3400",
+        placed: "27/09/2025",
+        delivery: "30/09/2025 (estimated)",
+        image: "https://i.imgur.com/6P7rGAs.png"
+      },
+      {
+        id: "#4",
+        name: "COTTON WHITE SHIRT",
+        price: "₹4200",
+        placed: "30/09/2025",
+        delivery: "03/10/2025",
+        image: "https://i.imgur.com/BEOfJqL.png"
+      }
+    ];
+
+    const ordersContainer = document.getElementById("orders");
+
+    orders.forEach(order => {
+      const card = document.createElement("div");
+      card.className = "order-card";
+      card.innerHTML = `
+        <div class="order-image">
+          <img src="${order.image}" alt="${order.name}" />
+        </div>
+        <div class="order-info">
+          <h3>Order ${order.id}</h3>
+          <p>${order.name}</p>
+          <p>${order.price}</p>
+        </div>
+        <div class="order-status">
+          <p><strong>Order placed:</strong> ${order.placed}</p>
+          <p>${order.delivery.includes("estimated") ? "Estimated delivery" : "Delivered"}: ${order.delivery.replace(" (estimated)", "")}</p>
+          <p><strong>Shipping to:</strong><br>Chennai 600001<br>Pallavaram</p>
+        </div>
+      `;
+      ordersContainer.appendChild(card);
+    });
+
+    document.getElementById('menu-btn').addEventListener('click', function () {
+      this.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
